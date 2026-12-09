@@ -18,8 +18,15 @@ export const season = {
    * repeating stale ones, so update this whenever package-data.ts prices are
    * re-checked (aim for monthly).
    */
-  pricesChecked: "October 2026",
-  pricesCheckedISO: "2026-10-16",
+  pricesChecked: "December 2026",
+  pricesCheckedISO: "2026-12-09",
+  /**
+   * How long the checked prices hold, when the owner has confirmed it (here:
+   * the same prices for December 2026 and January 2027). Sets priceValidUntil
+   * in the schema (lib/schema.ts). Set it to null to go back to the default of
+   * 30 days after pricesCheckedISO.
+   */
+  pricesValidUntilISO: "2027-01-31" as string | null,
   ramadan: {
     startISO: "2027-02-08",
     endISO: "2027-03-09",

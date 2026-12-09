@@ -38,8 +38,9 @@ export function articleId(path: string): string {
 }
 
 /**
- * priceValidUntil for every package offer: 30 days after prices were last
- * checked, and never later than the season's final departure.
+ * priceValidUntil for every package offer: the date the owner confirmed the
+ * prices hold until (season.pricesValidUntilISO), otherwise 30 days after
+ * prices were last checked, and never later than the season's final departure.
  *
  * Why this date: prices follow airfares and hotel rates, are re-checked monthly
  * (season.pricesChecked) and are confirmed in writing before payment, so a
@@ -51,7 +52,9 @@ export function articleId(path: string): string {
  */
 export function priceValidUntil(): string {
   const day = 24 * 60 * 60 * 1000;
-  const recheck = new Date(Date.parse(`${season.pricesCheckedISO}T00:00:00Z`) + 30 * day).toISOString().slice(0, 10);
+  const recheck =
+    season.pricesValidUntilISO ??
+    new Date(Date.parse(`${season.pricesCheckedISO}T00:00:00Z`) + 30 * day).toISOString().slice(0, 10);
   const end = isoDate(season.umrahPause.finalDeparture);
   return end && end < recheck ? end : recheck;
 }
