@@ -22,7 +22,7 @@ import {
 } from "@/components/ur/copy";
 import { urMonthYear } from "@/components/ur/format";
 import { ROOM_BASIS, fromPrice, getPackage, packages, type UmrahPackage } from "@/lib/packages";
-import { breadcrumbSchema, faqSchema, organizationSchema, priceValidUntil } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, organizationSchema, priceValidUntil, webPageSchema } from "@/lib/schema";
 import { season } from "@/lib/season";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -41,13 +41,27 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> };
 
+/**
+ * The page title. Seasonal packages name their season: without it the December
+ * and Ramadan pages had the same title as the regular package of the same
+ * length and tier.
+ */
+function urTitle(p: UmrahPackage): string {
+  const when = p.season === "december" ? "دسمبر" : p.season === "ramadan" ? "رمضان" : season.label;
+  return `${p.days} دن عمرہ پیکج ${TIER_UR[p.tier]} ${when} | محمد ٹریولز`;
+}
+
+function urDescription(p: UmrahPackage): string {
+  const low = fromPrice(p);
+  return `${p.days} دن: مکہ ${p.nights.makkah} راتیں اور مدینہ ${p.nights.madinah} راتیں، ${TIER_UR[p.tier]} ہوٹل۔ ویزا، واپسی ٹکٹ اور سواری شامل - فی شخص PKR ${low.amount.toLocaleString("en-PK")} سے (${BASIS_UR[low.basis]} کمرہ)۔`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getPackage(slug);
   if (!p) return {};
-  const low = fromPrice(p);
-  const title = `${p.days} دن عمرہ پیکج ${TIER_UR[p.tier]} ${season.label} | محمد ٹریولز`;
-  const description = `${p.days} دن: مکہ ${p.nights.makkah} راتیں اور مدینہ ${p.nights.madinah} راتیں، ${TIER_UR[p.tier]} ہوٹل۔ ویزا، واپسی ٹکٹ اور سواری شامل - فی شخص PKR ${low.amount.toLocaleString("en-PK")} سے (${BASIS_UR[low.basis]} کمرہ)۔`;
+  const title = urTitle(p);
+  const description = urDescription(p);
   return {
     title: { absolute: title },
     description,
@@ -131,6 +145,13 @@ export default async function UrduPackagePage({ params }: Props) {
       <JsonLd
         data={[
           organizationSchema(),
+          webPageSchema({
+            path,
+            title: urTitle(p),
+            description: urDescription(p),
+            dateModified: season.pricesCheckedISO,
+            inLanguage: "ur-PK",
+          }),
           tripSchema,
           faqSchema(faqs),
           breadcrumbSchema([

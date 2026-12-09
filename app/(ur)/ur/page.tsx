@@ -5,7 +5,7 @@ import { WhatsAppIcon, ArrowRightIcon } from "@/components/Icons";
 import { BASIS_UR, TIER_UR } from "@/components/ur/copy";
 import { WHATSAPP_HOURS_UR, urDate, urMonthYear } from "@/components/ur/format";
 import { packages, fromPrice, type UmrahPackage } from "@/lib/packages";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, webPageSchema } from "@/lib/schema";
 import { season } from "@/lib/season";
 import { whatsappLink } from "@/lib/site";
 
@@ -66,7 +66,12 @@ export default function UrduHome() {
 
   return (
     <>
-      <JsonLd data={organizationSchema()} />
+      <JsonLd
+        data={[
+          organizationSchema(),
+          webPageSchema({ path: "/ur/", title, description, dateModified: season.pricesCheckedISO, inLanguage: "ur-PK", breadcrumb: false }),
+        ]}
+      />
 
       {/* ─── Hero ─── */}
       <section className="section-night grain on-dark relative overflow-hidden">

@@ -1144,6 +1144,18 @@
   }
 }
 
+/*
+ * The homepage photo is the largest thing on a phone screen, so it is what
+ * Google times as the page's main content (LCP). On phones and tablets it
+ * appears at once: no fade-in and no slow zoom, which held it back by seconds.
+ */
+@media (max-width: 1023px) {
+  .rise.hero-photo,
+  .hero-photo .ken-burns {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

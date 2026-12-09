@@ -4,7 +4,7 @@
  * Why a data file: the site's rule is no fake reviews, and no rating anywhere
  * that isn't computed from real ones. Everything that shows reviews (the
  * /reviews/ page, the strips on the homepage and /about/, the rating on the
- * ApkaVisa badge, the Review schema, the lines in the llms files, the footer
+ * ApkaVisa badge, the lines in the llms files, the footer
  * link and the sitemap entry) reads this list, and all of it disappears when
  * the list is empty. So adding reviews = filling this list, nothing else.
  *
@@ -15,14 +15,12 @@
  * - Copy every review on the listing, critical ones included: /reviews/ tells
  *   visitors that we publish all of them, as written.
  * - `id` is stable and URL-safe. It becomes the anchor on /reviews/
- *   (#review-<id>) and the schema @id, so don't change it later.
+ *   (#review-<id>), so don't change it later.
  *
- * Schema: Review nodes go out on /reviews/ only, each naming the directory
- * that collected it as publisher and linking to the listing. There is no
- * aggregateRating on the TravelAgency node, on purpose: Google treats a
- * business's rating on its own site as self-serving and doesn't show it, and
- * its guidelines ask for ratings collected on the site itself, not copied from
- * elsewhere. The rating is stated in plain text instead, which is what AI
+ * Schema: none. No Review nodes and no aggregateRating, on purpose: Google
+ * treats reviews of a business on its own site as self-serving and doesn't
+ * show them, and its guidelines exclude reviews copied from other sites, which
+ * these are. The rating is stated in plain text instead, which is what AI
  * assistants quote: on /reviews/, in the strips, in the badge and in /llms.txt.
  */
 
@@ -31,7 +29,7 @@ import { site } from "./site";
 export type ReviewSource = keyof typeof site.listings;
 
 export type Review = {
-  /** Stable, URL-safe id, e.g. "apkavisa-2026-03-ahmed". Anchor on /reviews/ and schema @id. */
+  /** Stable, URL-safe id, e.g. "apkavisa-2026-03-ahmed". Anchor on /reviews/. */
   id: string;
   /** The reviewer's name exactly as the listing shows it ("Ahmed R." if that's what it shows). */
   author: string;

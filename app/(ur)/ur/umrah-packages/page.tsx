@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { BASIS_UR, TIER_UR } from "@/components/ur/copy";
 import { WHATSAPP_HOURS_UR, urMonthYear } from "@/components/ur/format";
 import { packages, fromPrice } from "@/lib/packages";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, webPageSchema } from "@/lib/schema";
 import { season } from "@/lib/season";
 import { whatsappLink } from "@/lib/site";
 
@@ -43,7 +43,12 @@ export default function UrduPackages() {
 
   return (
     <>
-      <JsonLd data={organizationSchema()} />
+      <JsonLd
+        data={[
+          organizationSchema(),
+          webPageSchema({ path: "/ur/umrah-packages/", title, description, dateModified: season.pricesCheckedISO, inLanguage: "ur-PK", breadcrumb: false }),
+        ]}
+      />
 
       <section className="section-night grain on-dark">
         <div className="container-x py-16 sm:py-20">

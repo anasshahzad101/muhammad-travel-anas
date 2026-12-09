@@ -1,14 +1,16 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/Icons";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, organizationSchema, webPageSchema } from "@/lib/schema";
 import { site, whatsappLink } from "@/lib/site";
 
 /**
  * Shared shell for the Urdu guides: breadcrumb, hero, a single comfortable
- * reading column and a WhatsApp CTA. Article + BreadcrumbList schema are
- * emitted here with inLanguage "ur" (the builders in lib/schema.ts emit the
- * site's English defaults, so the Urdu article node is declared inline).
+ * reading column and a WhatsApp CTA. WebPage, Article and BreadcrumbList schema
+ * are emitted here with inLanguage "ur-PK" (the Article node is declared inline
+ * because articleSchema() emits the site's English defaults), plus the
+ * organisation node that the article's author and publisher point to, so the
+ * @id resolves on the page itself.
  */
 export function GuideShell({
   slug,
@@ -32,7 +34,7 @@ export function GuideShell({
     description,
     url,
     mainEntityOfPage: url,
-    inLanguage: "ur",
+    inLanguage: "ur-PK",
     datePublished: "2026-10-16",
     dateModified: "2026-10-16",
     author: { "@id": `${site.url}/#organization` },
@@ -44,6 +46,8 @@ export function GuideShell({
     <>
       <JsonLd
         data={[
+          organizationSchema(),
+          webPageSchema({ path, title, description, dateModified: "2026-10-16", type: "WebPage", inLanguage: "ur-PK" }),
           article,
           breadcrumbSchema([
             { name: "سرورق", path: "/ur/" },

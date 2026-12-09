@@ -24,7 +24,7 @@ import { FINDER_DAYS } from "@/lib/finder";
 import { leadEvent, saveDraft, sendLead } from "@/lib/leads/client";
 import { toE164 } from "@/lib/phone";
 import { whatsappLink } from "@/lib/site";
-import { hasContacted, isAdVisit } from "@/lib/visit";
+import { afterDelayAndScroll, hasContacted, isAdVisit } from "@/lib/visit";
 
 type Key = "service" | "days" | "city" | "timeline";
 type Answers = Partial<Record<Key, string>>;
@@ -138,7 +138,8 @@ export default function UmrahBot() {
     if (seen) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
-    const t = setTimeout(() => {
+    // Waits for half a screen of scrolling too: see afterDelayAndScroll (intrusive interstitials on phones).
+    return afterDelayAndScroll(isAdVisit() ? AD_AUTO_OPEN_MS : AUTO_OPEN_MS, () => {
       try {
         // Opened or dismissed by hand while we waited: don't open it again.
         if (sessionStorage.getItem(SEEN_KEY) === "1") return;
@@ -152,8 +153,7 @@ export default function UmrahBot() {
         markSeen();
         return true;
       });
-    }, isAdVisit() ? AD_AUTO_OPEN_MS : AUTO_OPEN_MS);
-    return () => clearTimeout(t);
+    });
   }, [markSeen]);
 
   /** Closed by the visitor (X or Esc): noted on their lead, with where they stopped. */

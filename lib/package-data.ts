@@ -34,7 +34,7 @@ export const packageData: UmrahPackage[] = [
     days: 7,
     nights: { makkah: 4, madinah: 2 },
     tier: "economy",
-    audiences: ["group"],
+    audiences: ["group", "couples"],
     image: "nabawiPortrait",
     hotels: {
       makkah: { name: "Kudai Towers or similar", stars: 2, distance: "1.1-1.3 km", shuttle: true },
@@ -172,7 +172,7 @@ export const packageData: UmrahPackage[] = [
     prices: { sharing: 270000, quad: 280000, triple: 298000, double: 335000 },
     bestFor: "a complete two-week Umrah at the lowest price.",
     summary:
-      "Pakistan's most popular Umrah length at an economy price: eight nights in Makkah, six in Madinah, with visa, flights, hotels, transport and ziyarat included.",
+      "Fifteen days at an economy price: eight nights in Makkah, six in Madinah, with visa, flights, hotels, transport and ziyarat included.",
     highlights: [
       "Two full weeks for less than most 3-star packages",
       "Ziyarat in Makkah and Madinah included",
@@ -202,9 +202,9 @@ export const packageData: UmrahPackage[] = [
     prices: { quad: 340000, triple: 368000, double: 420000 },
     bestFor: "families who want walking-distance hotels at a sensible price.",
     summary:
-      "The package most Pakistani families choose: two weeks with walking-distance 3-star hotels in Makkah and Madinah, visa, flights, transport and ziyarat included.",
+      "Two unhurried weeks with walking-distance 3-star hotels in Makkah and Madinah, visa, flights, transport and ziyarat included.",
     highlights: [
-      "The choice most Pakistani families make",
+      "A balanced two weeks for families",
       "About 10 minutes' walk to Masjid al-Haram",
       "Quad and triple rooms keep a family together",
     ],
@@ -267,7 +267,7 @@ export const packageData: UmrahPackage[] = [
     prices: { quad: 495000, triple: 550000, double: 665000 },
     bestFor: "pilgrims who want the Haram on their doorstep for the whole fortnight.",
     summary:
-      "Two weeks in the Clock Tower and a front-row Madinah hotel, with private car transfers, breakfast and ziyarat - the closest you can stay to both Harams.",
+      "Two weeks in the Clock Tower and a front-row Madinah hotel, with private car transfers, breakfast and ziyarat - a short walk from both Harams.",
     highlights: [
       "Clock Tower hotel: lobby to Haram courtyard in minutes",
       "Private car transfers throughout",

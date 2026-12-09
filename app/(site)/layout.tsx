@@ -76,6 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={site.language} className={`${cormorant.variable} ${manrope.variable} ${amiri.variable}`}>
       <head>
+        {/* Every photo comes from Unsplash's CDN; connecting early takes a round trip off the homepage's main image on phones. */}
+        <link rel="preconnect" href="https://images.unsplash.com" />
         <GoogleTag />
       </head>
       <body>
