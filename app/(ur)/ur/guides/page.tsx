@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, webPageSchema } from "@/lib/schema";
 
 const title = "عمرہ گائیڈز - اردو رہنمائی | محمد ٹریولز";
 const description =
@@ -29,7 +29,12 @@ const guides = [
 export default function UrduGuides() {
   return (
     <>
-      <JsonLd data={organizationSchema()} />
+      <JsonLd
+        data={[
+          organizationSchema(),
+          webPageSchema({ path: "/ur/guides/", title, description, dateModified: "2026-10-16", inLanguage: "ur-PK", breadcrumb: false }),
+        ]}
+      />
       <section className="section-night grain on-dark">
         <div className="container-x py-16 sm:py-20">
           <p className="eyebrow">رہنمائی</p>

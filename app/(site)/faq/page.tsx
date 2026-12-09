@@ -13,7 +13,7 @@ const description =
   "Answers for pilgrims from Pakistan: Umrah prices, what's included, visa time, documents, the NADRA vaccination certificate, payment and cancellation.";
 
 export const metadata = pageMetadata({
-  title: "Umrah FAQs - Prices, Visa, Documents, Payment & Cancellation",
+  title: "Umrah FAQs - Prices, Visa & Cancellation",
   description,
   path: "/faq/",
   image: "kaabaWide",
@@ -69,7 +69,7 @@ export default function FaqPage() {
         },
         {
           q: "What if I need to cancel?",
-          a: "Before the visa is submitted, you can cancel with a full refund. After that, the visa fee is non-refundable and flights and hotels follow their own cancellation rules. Our refund policy page explains each part.",
+          a: "Before the visa is submitted, you get back everything you paid except any non-refundable airfare or hotel charge, which we list on your invoice before you pay. After the visa is submitted, the visa fee is non-refundable and flights and hotels follow their own cancellation rules. Our refund policy page explains each part.",
         },
         {
           q: "What happens if my visa is refused?",

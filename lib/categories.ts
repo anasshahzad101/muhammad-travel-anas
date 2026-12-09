@@ -44,7 +44,7 @@ export const categories: Category[] = [
     slug: "lahore",
     group: "city",
     h1: "Umrah Packages from Lahore",
-    title: "Umrah Packages from Lahore 2026-27 - Prices from {from}",
+    title: "Umrah Packages from Lahore - from {from}",
     description:
       "Umrah packages from Lahore: visa, return flights from LHE, hotels and transport from {from} per person. Visit our Lahore office or book on WhatsApp.",
     eyebrow: "Lahore · LHE",
@@ -72,7 +72,7 @@ export const categories: Category[] = [
     faqs: [
       {
         q: "How much is an Umrah package from Lahore?",
-        a: "From {from} per person in a {basis} room, including visa, return flights from Lahore, hotels in Makkah and Madinah, and transport. 15 day 3-star packages are the most popular choice.",
+        a: "From {from} per person in a {basis} room, including visa, return flights from Lahore, hotels in Makkah and Madinah, and transport.",
       },
       {
         q: "Where is your office in Lahore?",
@@ -89,7 +89,7 @@ export const categories: Category[] = [
     slug: "karachi",
     group: "city",
     h1: "Umrah Packages from Karachi",
-    title: "Umrah Packages from Karachi 2026-27 - Visa, Flights & Hotels",
+    title: "Umrah Packages from Karachi 2026-27",
     description:
       "Umrah packages from Karachi with visa, return flights from Jinnah International Airport, Makkah and Madinah hotels and transport. From {from} per person. Book on WhatsApp.",
     eyebrow: "Karachi · KHI",
@@ -130,7 +130,7 @@ export const categories: Category[] = [
     slug: "islamabad",
     group: "city",
     h1: "Umrah Packages from Islamabad",
-    title: "Umrah Packages from Islamabad & Rawalpindi 2026-27 - from {from}",
+    title: "Islamabad & Rawalpindi Umrah Packages - {from}",
     description:
       "Umrah packages from Islamabad and Rawalpindi with visa, return flights from Islamabad International Airport, hotels and transport. From {from} per person.",
     eyebrow: "Islamabad · ISB",
@@ -166,7 +166,7 @@ export const categories: Category[] = [
     slug: "7-days",
     group: "duration",
     h1: "7 Days Umrah Package from Pakistan",
-    title: "7 Days Umrah Package from Pakistan 2026-27 - Price from {from}",
+    title: "7 Days Umrah Package 2026-27 - from {from}",
     description:
       "One-week Umrah packages from Lahore, Karachi and Islamabad with visa, return flights, hotels and transport. From {from} per person. Compare hotels and walking distances.",
     eyebrow: "One week",
@@ -218,7 +218,7 @@ export const categories: Category[] = [
     slug: "10-days",
     group: "duration",
     h1: "10 Days Umrah Package from Pakistan",
-    title: "10 Days Umrah Package 2026-27 - Visa, Flights & Hotels from {from}",
+    title: "10 Days Umrah Package 2026-27 - from {from}",
     description:
       "10 day Umrah packages from Pakistan with visa, return flights, Makkah and Madinah hotels and transport. From {from} per person. See hotels, distances and prices.",
     eyebrow: "Ten days",
@@ -252,14 +252,14 @@ export const categories: Category[] = [
     slug: "15-days",
     group: "duration",
     h1: "15 Days Umrah Package from Pakistan",
-    title: "15 Days Umrah Package from Pakistan 2026-27 - Price from {from}",
+    title: "15 Days Umrah Package 2026-27 - from {from}",
     description:
-      "Pakistan's most popular Umrah length: 15 day packages with visa, return flights, hotels near the Haram and transport. From {from} per person. Economy to 5-star.",
+      "15 day Umrah packages from Pakistan with visa, return flights, hotels near the Haram and transport. From {from} per person. Economy to 5-star.",
     eyebrow: "Most popular",
     image: "kaabaCourtyard",
     filter: byDays(13, 17),
     intro: [
-      "Fifteen days is the Umrah package most Pakistani families book. It leaves time to settle in, perform your Umrah without rushing, spend proper time in both Harams, join the ziyarat tours and still rest - which matters when you're travelling with parents.",
+      "Fifteen days suits most families. It leaves time to settle in, perform your Umrah without rushing, spend proper time in both Harams, join the ziyarat tours and still rest - which matters when you're travelling with parents.",
       "We offer {count} fifteen-day packages, from economy to 5-star. Prices start from {from} per person ({basis} room), with the Umrah visa, return flights, hotels and transfers included.",
     ],
     sections: [
@@ -308,7 +308,7 @@ export const categories: Category[] = [
     slug: "21-days",
     group: "duration",
     h1: "21 Days Umrah Package from Pakistan",
-    title: "21 Days Umrah Package 2026-27 - Price from {from} per Person",
+    title: "21 Days Umrah Package 2026-27 - from {from}",
     description:
       "Three-week Umrah packages from Pakistan with visa, return flights, hotels and transport. From {from} per person. More nights in Makkah, a gentler pace for elders.",
     eyebrow: "Three weeks",
@@ -348,7 +348,7 @@ export const categories: Category[] = [
     slug: "28-days",
     group: "duration",
     h1: "28 Days Umrah Package from Pakistan",
-    title: "28 Days / 1 Month Umrah Package 2026-27 - from {from}",
+    title: "28 Days / 1 Month Umrah Package - from {from}",
     description:
       "Month-long Umrah packages from Pakistan: 28 days with visa, return flights, Makkah and Madinah hotels and transport. From {from} per person.",
     eyebrow: "A full month",
@@ -384,7 +384,7 @@ export const categories: Category[] = [
     slug: "economy",
     group: "tier",
     h1: "Cheap Umrah Packages from Pakistan",
-    title: "Cheap Umrah Packages 2026-27 - Economy Umrah from {from}",
+    title: "Cheap Umrah Packages 2026-27 - from {from}",
     description:
       "Budget and economy Umrah packages from Pakistan with visa, return flights, hotels and transport from {from} per person. Honest walking distances, no hidden charges.",
     eyebrow: "Economy",
@@ -437,7 +437,7 @@ export const categories: Category[] = [
     slug: "3-star",
     group: "tier",
     h1: "3 Star Umrah Packages from Pakistan",
-    title: "3 Star Umrah Packages 2026-27 - Walking Distance from {from}",
+    title: "3 Star Umrah Packages 2026-27 - from {from}",
     description:
       "3-star Umrah packages from Pakistan with hotels within walking distance of the Haram, plus visa, return flights and transport. From {from} per person.",
     eyebrow: "3-Star",
@@ -471,7 +471,7 @@ export const categories: Category[] = [
     slug: "4-star",
     group: "tier",
     h1: "4 Star Umrah Packages from Pakistan",
-    title: "4 Star Umrah Packages 2026-27 - Close to Haram, from {from}",
+    title: "4 Star Umrah Packages 2026-27 - from {from}",
     description:
       "4-star Umrah packages from Pakistan: hotels 200-500 m from the Haram, breakfast, visa, return flights and transport. From {from} per person.",
     eyebrow: "4-Star",
@@ -498,7 +498,7 @@ export const categories: Category[] = [
     slug: "5-star",
     group: "tier",
     h1: "5 Star & VIP Umrah Packages from Pakistan",
-    title: "5 Star Umrah Packages 2026-27 - Luxury & VIP from {from}",
+    title: "5 Star Umrah Packages 2026-27 - from {from}",
     description:
       "Luxury 5-star Umrah packages from Pakistan with hotels facing the Haram in Makkah and Madinah, visa, flights and private transfers. From {from} per person.",
     eyebrow: "5-Star · VIP",
@@ -541,7 +541,7 @@ export const categories: Category[] = [
     slug: "family",
     group: "audience",
     h1: "Family Umrah Packages from Pakistan",
-    title: "Family Umrah Packages 2026-27 - Quad & Triple Rooms from {from}",
+    title: "Family Umrah Packages 2026-27 - from {from}",
     description:
       "Umrah packages for families from Pakistan: quad and triple rooms, children's prices, wheelchair help and December holiday dates. From {from} per person.",
     eyebrow: "Families",
@@ -556,7 +556,7 @@ export const categories: Category[] = [
         heading: "Travelling with children and elders",
         body: [
           "Children's prices depend on age and whether they need their own bed - ask us for a family quote. Wheelchairs can be hired at both Harams, and we'll suggest hotels on flatter routes for anyone who struggles with hills.",
-          `The busiest family season is December - ${season.decemberHolidays}. Book by October for the best hotels.`,
+          `The busiest family season is December - ${season.decemberHolidays}. Book early for the best hotels.`,
         ],
       },
     ],
@@ -576,7 +576,7 @@ export const categories: Category[] = [
     slug: "couples",
     group: "audience",
     h1: "Umrah Packages for Couples from Pakistan",
-    title: "Umrah Package for Couples 2026-27 - Double Room from {fromDouble}",
+    title: "Couples Umrah Package - Double Room {fromDouble}",
     description:
       "Umrah packages for husband and wife from Pakistan with a private double room, visa, return flights and transport. See the price for two.",
     eyebrow: "Couples",
@@ -603,14 +603,14 @@ export const categories: Category[] = [
     slug: "group",
     group: "audience",
     h1: "Group Umrah Packages from Pakistan",
-    title: "Group Umrah Packages 2026-27 - Fixed Departures from {from}",
+    title: "Group Umrah Packages 2026-27 - from {from}",
     description:
-      "Group Umrah packages from Pakistan with fixed departure dates, a group leader, visa, flights, hotels and transport. From {from} per person. Group discounts for 10+.",
+      "Group Umrah packages from Pakistan for families, mosques and offices: visa, flights, hotels and transport arranged together. From {from} per person. Group quotes for 10+.",
     eyebrow: "Groups",
     image: "kaabaWide",
     filter: (p) => p.audiences?.includes("group") ?? false,
     intro: [
-      "Group Umrah means travelling with others on fixed dates: flights, hotels, transfers and ziyarat are arranged for everyone together, and first-timers have experienced pilgrims around them.",
+      "Group Umrah means travelling with others on the same dates: flights, hotels, transfers and ziyarat are arranged for everyone together, and first-timers have experienced pilgrims around them. Tell us your group's preferred month and we'll match the dates to flights and hotels.",
       "Group packages start from {from} per person ({basis} room). Organising for your masjid, family or office? Groups of 10 or more get a dedicated quote.",
     ],
     sections: [],
@@ -628,7 +628,7 @@ export const categories: Category[] = [
     slug: "december",
     group: "season",
     h1: "December Umrah Packages 2026 from Pakistan",
-    title: "December Umrah Packages 2026 - Winter Holiday Umrah from {from}",
+    title: "December Umrah Packages 2026 - from {from}",
     description:
       "December 2026 Umrah packages from Pakistan for the winter school holidays, with visa, return flights, hotels and transport. From {from} per person. Book early.",
     eyebrow: "Winter holidays",
@@ -636,7 +636,7 @@ export const categories: Category[] = [
     filter: (p) => p.season === "december" || (p.audiences?.includes("family") ?? false),
     intro: [
       `December is Pakistan's busiest Umrah month for families - ${season.decemberHolidays}, and the weather in Makkah and Madinah is at its mildest.`,
-      "That demand pushes flights and hotels up, so December packages are best booked by October. Our December-friendly packages start from {from} per person ({basis} room).",
+      "That demand pushes flights and hotels up, so December packages are best booked well ahead. Our December-friendly packages start from {from} per person ({basis} room).",
     ],
     sections: [
       {
@@ -662,7 +662,7 @@ export const categories: Category[] = [
     slug: "ramadan",
     group: "season",
     h1: "Ramadan Umrah Packages 2027 from Pakistan",
-    title: "Ramadan Umrah Packages 2027 - Last 10 Days & Full Month",
+    title: "Ramadan Umrah Packages 2027 - from {from}",
     description: `Ramadan 2027 Umrah packages from Pakistan (expected ${season.ramadan.short}): last 10 days, i'tikaf and full-month options with visa, flights and hotels.`,
     eyebrow: "Ramadan 1448",
     image: "kaabaNight",

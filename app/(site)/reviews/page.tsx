@@ -11,7 +11,7 @@ import TrustPoints from "@/components/TrustPoints";
 import TrustpilotReviewCollector from "@/components/TrustpilotReviewCollector";
 import { pageMetadata } from "@/lib/metadata";
 import { hasReviews, ratingLine, reviewStats, sortedReviews, sourceNames } from "@/lib/reviews";
-import { REVIEWS_ID, reviewsSchema, webPageSchema } from "@/lib/schema";
+import { webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 /**
@@ -72,9 +72,7 @@ export default function ReviewsPage() {
             dateModified: stats.latestISO,
             type: "CollectionPage",
             image: "nabawiLattice",
-            mainEntity: REVIEWS_ID,
           }),
-          reviewsSchema(),
         ]}
       />
       <PageHero

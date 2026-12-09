@@ -64,7 +64,7 @@ export default function HomePage() {
   const faqs = [
     {
       q: "How much does an Umrah package cost from Pakistan in 2026?",
-      a: `Our complete packages start from ${formatPKR(overall.amount)} per person (${ROOM_BASIS[overall.basis].label.toLowerCase()} room), including the Umrah visa, return flights, hotels in Makkah and Madinah, and transport. A 15 day 3-star package - the most popular choice - is higher, and 5-star and Ramadan packages cost the most. See the price table above for every package.`,
+      a: `Our complete packages start from ${formatPKR(overall.amount)} per person (${ROOM_BASIS[overall.basis].label.toLowerCase()} room), including the Umrah visa, return flights, hotels in Makkah and Madinah, and transport. A 15 day 3-star package is higher, and 5-star and Ramadan packages cost the most. See the price table above for every package.`,
     },
     {
       q: "What is included in an Umrah package?",
@@ -151,7 +151,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rise relative mx-auto w-full max-w-[25rem] lg:max-w-[27rem]" style={{ "--d": 2 } as React.CSSProperties}>
+          <div className="rise hero-photo relative mx-auto w-full max-w-[25rem] lg:max-w-[27rem]" style={{ "--d": 2 } as React.CSSProperties}>
             <div className="arch-frame">
               <div className="arch relative aspect-[4/5] w-full shadow-[0_50px_90px_-40px_rgb(0_0_0/0.9)]">
                 <Image
@@ -369,7 +369,7 @@ export default function HomePage() {
               href: "/umrah-packages/december/",
               eyebrow: "Winter holidays",
               title: "December Umrah 2026",
-              body: "The family favourite: school holidays and the mildest weather of the year. Direct flights and walking-distance hotels go first - book by October.",
+              body: "The family favourite: school holidays and the mildest weather of the year. Direct flights and walking-distance hotels go first, so book as early as you can.",
               img: images.nabawiWide,
               countdown: null as string | null,
             },

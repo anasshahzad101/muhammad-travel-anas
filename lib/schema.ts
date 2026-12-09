@@ -5,13 +5,11 @@
  * engines that don't execute JavaScript. Every builder here is server-rendered.
  *
  * Rules:
- * - Never emit aggregateRating or Review until real, collected reviews exist.
- *   Fabricated ratings are a manual-action risk and a consumer-protection one.
- *   Real reviews (lib/reviews.ts, copied from the directories that collected
- *   them) go out as Review nodes on /reviews/ only, each with its publisher and
- *   a link to the original. No aggregateRating on the TravelAgency, ever:
- *   Google treats a business's rating on its own site as self-serving and its
- *   guidelines want ratings collected on the site itself, not copied over.
+ * - No Review or aggregateRating markup for reviews of the business, anywhere.
+ *   Google treats reviews of a business on its own site as self-serving (no
+ *   stars, and a manual-action risk), and its guidelines also exclude reviews
+ *   copied from other sites. The reviews copied from directories
+ *   (lib/reviews.ts) are shown on /reviews/ as text only, linking to the originals.
  * - Every value is generated from lib/ data, never typed in here, so it can't
  *   drift from the pages.
  * - Strings go out with plain hyphens (plainDashes), like all machine-facing text.
@@ -25,12 +23,9 @@ import { imageUrl, type ImageKey } from "./images";
 import { ROOM_BASIS, fromPrice, packages, type RoomBasis, type UmrahPackage } from "./packages";
 import { season } from "./season";
 import { LOGO, plainDashes } from "./og";
-import { reviewSource, reviewUrl, sortedReviews } from "./reviews";
 
 const ORG_ID = `${site.url}/#organization`;
 const WEBSITE_ID = `${site.url}/#website`;
-/** @id of the list of reviews on /reviews/ (reviewsSchema), the page's mainEntity. */
-export const REVIEWS_ID = `${site.url}/reviews/#reviews`;
 
 /** @id of a package's TouristTrip, for linking from other nodes (e.g. webPageSchema's mainEntity). */
 export function packageId(p: UmrahPackage): string {
@@ -107,7 +102,8 @@ export function organizationSchema() {
     name: site.name,
     description: plainDashes(site.description),
     slogan: plainDashes(site.tagline),
-    url: site.url,
+    // With the trailing slash, like every canonical URL on the site.
+    url: `${site.url}/`,
     logo: logoSchema(),
     image: imageUrl("kaabaCourtyard", 1200),
     telephone: site.contact.phoneE164,
@@ -148,7 +144,7 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    url: site.url,
+    url: `${site.url}/`,
     name: site.name,
     description: plainDashes(site.description),
     publisher: { "@id": ORG_ID },
@@ -324,6 +320,7 @@ export function webPageSchema({
   mainEntity,
   faqs,
   breadcrumb = path !== "/",
+  inLanguage = site.language,
 }: {
   path: string;
   title: string;
@@ -342,6 +339,8 @@ export function webPageSchema({
   faqs?: { q: string; a: string }[];
   /** Whether the page renders <Breadcrumbs> (every page except the homepage does). */
   breadcrumb?: boolean;
+  /** BCP 47 language of the page: "ur-PK" on the Urdu section. */
+  inLanguage?: string;
 }) {
   const url = `${site.url}${path}`;
   return {
@@ -351,7 +350,7 @@ export function webPageSchema({
     url,
     name: plainDashes(title),
     description: plainDashes(description),
-    inLanguage: site.language,
+    inLanguage,
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": about ?? ORG_ID },
     publisher: { "@id": ORG_ID },
@@ -408,42 +407,5 @@ export function howToSchema({
       text: plainDashes(s.text),
       ...(s.id ? { url: `${url}#${s.id}` } : {}),
     })),
-  };
-}
-
-/**
- * The reviews on /reviews/ as Review nodes in an ItemList. Each review names
- * the organisation by @id, the directory that collected it as publisher, and
- * links (url) to where it was left. The directory holds the original, so the
- * text is reproduced as written (plain dashes only) and there is no
- * aggregateRating: see the rules above and lib/reviews.ts.
- */
-export function reviewsSchema() {
-  const list = sortedReviews();
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "@id": REVIEWS_ID,
-    name: plainDashes(`${site.name} customer reviews`),
-    numberOfItems: list.length,
-    itemListElement: list.map((r, i) => {
-      const src = reviewSource(r);
-      return {
-        "@type": "ListItem",
-        position: i + 1,
-        item: {
-          "@type": "Review",
-          "@id": `${site.url}/reviews/#review-${r.id}`,
-          url: reviewUrl(r),
-          itemReviewed: { "@id": ORG_ID },
-          author: { "@type": "Person", name: r.author },
-          datePublished: r.date,
-          reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-          ...(r.title ? { name: plainDashes(r.title) } : {}),
-          reviewBody: plainDashes(r.text),
-          publisher: { "@type": "Organization", name: src.name, url: src.homepage },
-        },
-      };
-    }),
   };
 }

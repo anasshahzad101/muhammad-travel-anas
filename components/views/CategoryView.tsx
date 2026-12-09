@@ -18,7 +18,8 @@ import { TIER_NOTES } from "@/lib/copy";
 import { formatRange, parseDistance, tierDistances } from "@/lib/distance";
 import { departures, groundNote, routeDistances } from "@/lib/journey";
 import { market } from "@/lib/market";
-import { TIERS, cheapest, fromPrice, packages, type Tier } from "@/lib/packages";
+import { categoryBasis, categoryPrice } from "@/lib/og";
+import { TIERS, fromPrice, packages, type Tier } from "@/lib/packages";
 import { itemListSchema, webPageSchema } from "@/lib/schema";
 import { season } from "@/lib/season";
 import { formatPKR, site } from "@/lib/site";
@@ -29,7 +30,10 @@ export default function CategoryView({ category }: { category: Category }) {
   const t = (s: string) => fillTokens(s, list);
   const siblings = categories.filter((c) => c.group === category.group && c.slug !== category.slug);
   const others = categories.filter((c) => c.group !== category.group);
-  const low = cheapest(list);
+  // On the room basis the page is priced on (double rooms for couples), so the
+  // "from" price matches what the page promises.
+  const basis = categoryBasis(category.slug);
+  const low = categoryPrice(category.slug, list);
   const shortTitle = category.h1.replace(" from Pakistan", "");
 
   // At-a-glance facts, all computed from the packages on this page.
@@ -115,7 +119,7 @@ export default function CategoryView({ category }: { category: Category }) {
             </div>
             <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((p, i) => (
-                <PackageCard key={p.slug} p={p} priority={i < 3} index={i} />
+                <PackageCard key={p.slug} p={p} priority={i < 3} index={i} basis={basis} />
               ))}
             </div>
             <div className="mt-20">

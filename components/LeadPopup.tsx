@@ -6,11 +6,13 @@ import { FINDER_DAYS } from "@/lib/finder";
 import { leadEvent, saveDraft, sendLead } from "@/lib/leads/client";
 import { site, whatsappLink } from "@/lib/site";
 import { trackConversion } from "@/lib/track";
-import { hasContacted, isAdVisit } from "@/lib/visit";
+import { afterDelayAndScroll, hasContacted, isAdVisit } from "@/lib/visit";
 
 /**
  * A short enquiry that opens once, a few seconds after a visitor lands on any
- * page: name, phone, where to, when and for how long. Sending opens WhatsApp
+ * page and has scrolled half a screen (on phones, a popup over the content on
+ * arrival counts as an intrusive interstitial for Google): name, phone, where
+ * to, when and for how long. Sending opens WhatsApp
  * to the office number with the details written out, ready to send.
  *
  * Visitors from an ad wait longer: they clicked for a price, and a form over
@@ -88,7 +90,7 @@ export default function LeadPopup() {
 
   useEffect(() => {
     if (seenRecently()) return;
-    const t = window.setTimeout(() => {
+    return afterDelayAndScroll(isAdVisit() ? AD_DELAY_MS : DELAY_MS, () => {
       // Already in touch, or already offered the widget this visit: nothing more to ask.
       if (hasContacted() || botSeen()) return;
       // Tells the "Let us help you" widget not to open itself as well this visit.
@@ -98,8 +100,7 @@ export default function LeadPopup() {
         /* storage blocked: the widget may also open, which is harmless */
       }
       setOpen(true);
-    }, isAdVisit() ? AD_DELAY_MS : DELAY_MS);
-    return () => window.clearTimeout(t);
+    });
   }, []);
 
   useEffect(() => {

@@ -36,7 +36,7 @@ const path = "/umrah-visa/";
 const description = `Umrah visa fee for Pakistanis: SAR 300 government fee with insurance, why agents charge ${pkrRange(market.visa.min, market.visa.max)}, and ${season.hijriYear}H rules and documents.`;
 
 export const metadata = pageMetadata({
-  title: `Umrah Visa Price for Pakistanis ${season.label} - Fees, Rules & Documents`,
+  title: `Umrah Visa Price for Pakistanis ${season.label}`,
   description,
   path,
   image: "nabawiDome",

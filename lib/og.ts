@@ -77,6 +77,11 @@ export const LOGO = { path: "/logo.png", size: 512 } as const;
  */
 const CATEGORY_BASIS: Partial<Record<string, RoomBasis>> = { couples: "double" };
 
+/** The room basis a category page is priced on, if not the overall lowest price. */
+export function categoryBasis(slug: string): RoomBasis | undefined {
+  return CATEGORY_BASIS[slug];
+}
+
 function lowestPrice(list: UmrahPackage[], basis?: RoomBasis): ShareCard["price"] {
   if (!basis) return cheapest(list) ?? undefined;
   const amounts = list.map((p) => p.prices[basis]).filter((v): v is number => typeof v === "number");

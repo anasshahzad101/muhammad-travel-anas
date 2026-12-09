@@ -18,7 +18,7 @@ const description =
   "Practical Umrah guides for pilgrims from Pakistan: how to perform Umrah step by step, the duas, what Umrah costs in 2026, and what to pack.";
 
 export const metadata = pageMetadata({
-  title: "Umrah Guides - How to Perform Umrah, Duas, Costs & Packing",
+  title: "Umrah Guides - Rituals, Duas, Costs & Packing",
   description,
   path: "/guides/",
   image: "nabawiLattice",

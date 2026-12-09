@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mark } from "@/components/Logo";
 import { WhatsAppIcon } from "@/components/Icons";
+import LangSwitch from "@/components/LangSwitch";
 import SocialLinks from "@/components/SocialLinks";
 import { site, whatsappLink } from "@/lib/site";
 import { WHATSAPP_HOURS_UR } from "./format";
@@ -8,10 +9,22 @@ import { WHATSAPP_HOURS_UR } from "./format";
 /**
  * The Urdu section's chrome: a light header and footer, Urdu-first. Deliberately
  * simpler than the English SiteChrome - no lead popup or chatbot until those
- * speak Urdu. The language switcher links to the English page by full URL
- * (moving between root layouts is always a full page load, which is what makes
- * the <html lang> switch take effect).
+ * speak Urdu. The language switch (LangSwitch) goes to the same page in
+ * English. The footer also links to the English trust pages (reviews, about,
+ * contact, policies), which have no Urdu version yet, so Urdu readers and
+ * search engines can reach them from every Urdu page.
  */
+/** English-only pages every Urdu page links to (they have no Urdu version yet). */
+const EN_PAGES = [
+  { href: "/reviews/", label: "کسٹمر ریویوز" },
+  { href: "/about/", label: "ہمارے بارے میں" },
+  { href: "/contact/", label: "رابطہ کریں" },
+  { href: "/faq/", label: "عام سوالات" },
+  { href: "/refund-policy/", label: "ریفنڈ پالیسی" },
+  { href: "/terms-and-conditions/", label: "شرائط و ضوابط" },
+  { href: "/privacy-policy/", label: "پرائیویسی پالیسی" },
+];
+
 export default function UrduChrome({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ fontFamily: "var(--font-arabic)" }}>
@@ -39,15 +52,15 @@ export default function UrduChrome({ children }: { children: React.ReactNode }) 
               <WhatsAppIcon className="h-5 w-5" />
               واٹس ایپ
             </a>
-            <Link href="/" hrefLang="en-PK" className="flex min-h-11 items-center rounded-full border border-sand-300 px-4 text-sm font-semibold text-ink-700 hover:border-gold-400" style={{ fontFamily: "var(--font-body)" }}>
+            <LangSwitch to="en" className="flex min-h-11 items-center rounded-full border border-sand-300 px-4 text-sm font-semibold text-ink-700 hover:border-gold-400" style={{ fontFamily: "var(--font-body)" }}>
               English
-            </Link>
+            </LangSwitch>
           </nav>
         </div>
       </header>
       <main id="main">{children}</main>
       <footer className="section-night on-dark mt-24 border-t border-gold-400/20">
-        <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-[1.5rem] font-bold text-sand-50">محمد ٹریولز</p>
             <p className="mt-3 max-w-xs text-[1rem] leading-relaxed text-sand-200/85">
@@ -81,10 +94,22 @@ export default function UrduChrome({ children }: { children: React.ReactNode }) 
                 </Link>
               </li>
               <li>
-                <Link href="/" hrefLang="en-PK" className="hover:text-gold-200" style={{ fontFamily: "var(--font-body)" }}>
-                  Full site in English
-                </Link>
+                <LangSwitch to="en" className="hover:text-gold-200" style={{ fontFamily: "var(--font-body)" }}>
+                  This page in English
+                </LangSwitch>
               </li>
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow">مزید</p>
+            <ul className="mt-4 space-y-2.5 text-[1.05rem] text-sand-100">
+              {EN_PAGES.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} hrefLang="en-PK" className="hover:text-gold-200">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

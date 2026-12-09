@@ -10,9 +10,12 @@ import { execFileSync } from "node:child_process";
  * (its page file and the data it reads), not the build time and not a date
  * typed by hand. app/sitemap.ts says which files make each page.
  *
- * Read from git at build time. Where the build has no git, or only a shallow
- * clone (in which every file appears to have changed in the newest commit),
- * the caller's fallback is used, so the sitemap is never worse than the fixed
+ * Read from git at build time. Hosted builds (Cloudflare Workers Builds) often
+ * start from a shallow clone, in which every file appears to have changed in
+ * the newest commit; the audit of 26 Nov 2026 found the live sitemap showing
+ * only the fallback dates for that reason. So a shallow clone is first deepened
+ * (git fetch --unshallow). Where that fails, or there is no git at all, the
+ * caller's fallback is used, so the sitemap is never worse than the fixed
  * dates it had before. The fallback is also a floor: a page is never dated
  * earlier than it.
  */
@@ -27,6 +30,13 @@ function git(args: string[]): string {
 function gitUsable(): boolean {
   if (usable !== null) return usable;
   try {
+    if (git(["rev-parse", "--is-shallow-repository"]) === "true") {
+      try {
+        git(["fetch", "--unshallow", "--quiet"]);
+      } catch {
+        /* no remote access in this build: fall back below */
+      }
+    }
     usable = git(["rev-parse", "--is-shallow-repository"]) === "false";
   } catch {
     usable = false;

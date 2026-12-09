@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRightIcon, BusIcon, DomeIcon, HotelIcon, PassportIcon, PlaneIcon, StarIcon, WhatsAppIcon } from "./Icons";
 import { formatRange, formatWalk, parseDistance } from "@/lib/distance";
 import { images } from "@/lib/images";
-import { ROOM_BASIS, TIERS, fromPrice, type UmrahPackage } from "@/lib/packages";
+import { ROOM_BASIS, TIERS, fromPrice, type RoomBasis, type UmrahPackage } from "@/lib/packages";
 import { formatPKR, whatsappLink } from "@/lib/site";
 
 export function Stars({ n, className = "text-gold-500" }: { n: number; className?: string }) {
@@ -68,9 +68,21 @@ export function NightsBar({ p, onDark = false }: { p: UmrahPackage; onDark?: boo
   );
 }
 
-export default function PackageCard({ p, priority = false, index = 0 }: { p: UmrahPackage; priority?: boolean; index?: number }) {
+export default function PackageCard({
+  p,
+  priority = false,
+  index = 0,
+  basis,
+}: {
+  p: UmrahPackage;
+  priority?: boolean;
+  index?: number;
+  /** Quote this room basis instead of the lowest price, e.g. double rooms on the couples page. */
+  basis?: RoomBasis;
+}) {
   const img = images[p.image];
-  const price = fromPrice(p);
+  const own = basis ? p.prices[basis] : undefined;
+  const price = own ? { amount: own, basis: basis! } : fromPrice(p);
   const href = `/umrah-packages/${p.slug}/`;
 
   return (

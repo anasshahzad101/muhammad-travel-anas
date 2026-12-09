@@ -50,3 +50,41 @@ export function hasContacted(): boolean {
     return false;
   }
 }
+
+/**
+ * Runs `open` once both the delay has passed and the visitor has scrolled at
+ * least half a screen, whichever comes last. Returns the cleanup for useEffect.
+ *
+ * Why the scroll: on phones Google treats a popup that covers the content right
+ * after a visitor lands from search as an intrusive interstitial, which can
+ * cost rankings. Waiting until the visitor has started reading also means the
+ * popup interrupts someone engaged with the page, not someone still deciding.
+ */
+export function afterDelayAndScroll(delayMs: number, open: () => void): () => void {
+  let waited = false;
+  let scrolled = false;
+  let done = false;
+  const check = () => {
+    if (done || !waited || !scrolled) return;
+    done = true;
+    window.removeEventListener("scroll", onScroll);
+    open();
+  };
+  const onScroll = () => {
+    if (window.scrollY >= window.innerHeight * 0.5) {
+      scrolled = true;
+      check();
+    }
+  };
+  const t = window.setTimeout(() => {
+    waited = true;
+    check();
+  }, delayMs);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll(); // already scrolled, e.g. a reload restored the position
+  return () => {
+    done = true;
+    window.clearTimeout(t);
+    window.removeEventListener("scroll", onScroll);
+  };
+}

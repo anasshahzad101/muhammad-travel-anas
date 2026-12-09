@@ -25,7 +25,7 @@ const path = "/umrah-tickets/";
 const description = "Umrah ticket prices from Lahore, Karachi and Islamabad to Jeddah and Madinah: typical return fares, airlines, baggage and Zamzam rules.";
 
 export const metadata = pageMetadata({
-  title: "Umrah Tickets from Pakistan - Lahore, Karachi & Islamabad to Jeddah Fares",
+  title: "Umrah Tickets from Pakistan - Fares to Jeddah",
   description,
   path,
   image: "kaabaWide",

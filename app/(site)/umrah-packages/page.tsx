@@ -22,7 +22,7 @@ const low = cheapest(packages)!;
 const description = `Compare every Umrah package from Pakistan: 7, 10, 15, 21 and 28 days, economy to 5-star, from ${formatPKR(low.amount)} per person with visa, flights, hotels and transport.`;
 
 export const metadata = pageMetadata({
-  title: `Umrah Package Prices ${season.label} - All Packages from Pakistan`,
+  title: `Umrah Package Prices ${season.label} from Pakistan`,
   description,
   path: "/umrah-packages/",
   image: "kaabaWide",
